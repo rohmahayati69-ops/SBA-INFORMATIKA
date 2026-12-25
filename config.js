@@ -17,7 +17,7 @@ window.APP_CONFIG = {
    * Jika dikosongkan (""), aplikasi berjalan di Mode Lokal memakai data bawaan
    * (data.js) yang sudah mencerminkan isi tab Data_Siswa_K8, Data_Siswa_K9, & Data_Guru.
    */
-  GAS_WEB_APP_URL: "",
+  GAS_WEB_APP_URL: "https://script.google.com/macros/s/AKfycbydJYrI_DZidRhY46X0ddXCxZKzoXMEGDeEuDduDtW8JLepL3b1821W26LddPiCKTzr/exec",
 
   // Pengaturan Login & Tampilan Bantuan Demo
   AUTH_SETTINGS: {
