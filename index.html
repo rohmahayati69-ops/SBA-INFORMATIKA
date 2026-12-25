@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal SBA Informatika SMP — Kelas 8 &amp; Kelas 9</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ==================== BERANDA LOGIN (SISWA & GURU) ==================== -->
+  <section id="loginView" class="login-shell">
+    <div class="login-container">
+      <div class="login-hero">
+        <div>
+          <span class="hero-badge" id="loginSemesterLabel">Semester Genap — Fase D</span>
+          <h1 id="loginAppName">Portal SBA Informatika SMP</h1>
+          <h2 id="loginSchoolName">SMP Islam Nurussalam Al-Khoir</h2>
+          <ul class="hero-features">
+            <li>🔐 <strong>Login Terverifikasi Spreadsheet:</strong> Akun Siswa Kelas 8, Siswa Kelas 9, dan Guru langsung diverifikasi dari tab <code>Data_Siswa_K8</code>, <code>Data_Siswa_K9</code>, &amp; <code>Data_Guru</code>.</li>
+            <li>📘 <strong>Satu Aplikasi Dua Kelas:</strong> Materi &amp; LKPD lengkap Kelas 8 (4 Bab) dan Kelas 9 (3 Bab) terpisah rapi per bab.</li>
+            <li>🎮 <strong>7 Game Edukasi Interaktif:</strong> Setiap bab memiliki 1 game khusus yang dapat dikelola langsung dari Spreadsheet.</li>
+            <li>📝 <strong>Sumatif C1–C4, STS &amp; SAS:</strong> Kunci jawaban &amp; pembahasan hanya muncul di Dashboard Guru.</li>
+          </ul>
+        </div>
+        <div class="hero-footer">
+          <span>Status Koneksi:</span>
+          <strong class="js-conn-badge">Mode Lokal (Data Bawaan)</strong>
+        </div>
+      </div>
+
+      <div class="login-panel">
+        <div class="login-tabs">
+          <button type="button" class="login-tab-btn active" data-mode="siswa">🎓 Login Siswa</button>
+          <button type="button" class="login-tab-btn" data-mode="guru">👨‍🏫 Login Guru</button>
+        </div>
+
+        <!-- Form Login Siswa (Berbasis Data_Siswa_K8 & Data_Siswa_K9) -->
+        <form id="formLoginSiswa" class="auth-form">
+          <label>
+            Pilih Jenjang Kelas
+            <select id="siswaKelas">
+              <option value="kelas8">Kelas 8 (VIII) — Kreator Digital yang Cerdas</option>
+              <option value="kelas9">Kelas 9 (IX) — Arsitek Solusi &amp; Warga Digital Tangguh</option>
+            </select>
+          </label>
+          <label>
+            NISN / Username Siswa
+            <input type="text" id="siswaNisn" placeholder="Contoh: 0081001" autocomplete="username" required />
+          </label>
+          <label>
+            Password Siswa
+            <div class="pass-wrap">
+              <input type="password" id="siswaPass" placeholder="Masukkan password siswa" autocomplete="current-password" required />
+              <button type="button" class="pass-toggle" data-target="siswaPass" title="Lihat/Sembunyikan Password">👁️</button>
+            </div>
+          </label>
+          <button type="submit" id="btnSubmitSiswa" class="btn btn-primary btn-lg">Masuk Beranda Siswa →</button>
+          <div id="demoHintSiswa" class="login-hint"></div>
+        </form>
+
+        <!-- Form Login Guru (Berbasis Data_Guru) -->
+        <form id="formLoginGuru" class="auth-form hidden">
+          <label>
+            Username Guru
+            <input type="text" id="guruUser" placeholder="Username dari tab Data_Guru" autocomplete="username" required />
+          </label>
+          <label>
+            Password Guru
+            <div class="pass-wrap">
+              <input type="password" id="guruPass" placeholder="Masukkan password guru" autocomplete="current-password" required />
+              <button type="button" class="pass-toggle" data-target="guruPass" title="Lihat/Sembunyikan Password">👁️</button>
+            </div>
+          </label>
+          <label>
+            Buka Kelas Awal
+            <select id="guruKelasAwal">
+              <option value="kelas8">Kelas 8 (VIII) — Semester Genap</option>
+              <option value="kelas9">Kelas 9 (IX) — Semester Genap</option>
+            </select>
+          </label>
+          <button type="submit" id="btnSubmitGuru" class="btn btn-success btn-lg">Masuk Dashboard Guru →</button>
+          <div id="demoHintGuru" class="login-hint"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== APLIKASI UTAMA (GURU / SISWA) ==================== -->
+  <section id="appView" class="hidden">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <h1 id="hdrAppTitle">Portal SBA Informatika SMP</h1>
+        <small id="hdrSubTitle">Semester Genap</small>
+      </div>
+      <div class="topbar-right">
+        <div id="guruClassSwitcher" class="class-switcher hidden"></div>
+        <div id="hdrUserBadge" class="user-badge"></div>
+        <button type="button" id="btnLogout" class="btn btn-sm btn-danger">Keluar</button>
+      </div>
+    </header>
+
+    <div class="app-shell">
+      <aside id="mainNav" class="sidebar"></aside>
+      <main id="mainContent" class="main-area"></main>
+    </div>
+  </section>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- Urutan pemuatan skrip modular -->
+  <script src="config.js"></script>
+  <script src="data.js"></script>
+  <script src="games.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
